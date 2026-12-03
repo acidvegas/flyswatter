@@ -10,7 +10,7 @@ NGINX="${FLYSWATTER_NGINX:-1}" # 0 skips installing the nginx config, for hosts 
 echo "==> building & starting flyswatter on 127.0.0.1:${PORT}"
 docker build -t flyswatter .
 docker rm -f flyswatter 2>/dev/null || true
-docker run -d --name flyswatter --restart unless-stopped --user 10001:10001 -e HOME=/tmp \
+docker run -d --name flyswatter --restart unless-stopped --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp --memory 256m --pids-limit 64 --user 10001:10001 -e HOME=/tmp \
 	-p 127.0.0.1:"${PORT}":5000 \
 	flyswatter
 
